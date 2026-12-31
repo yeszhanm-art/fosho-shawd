@@ -50,7 +50,7 @@ section h2{animation:rise .5s backwards}
 </style>
 <section class="hero" id="tin">
 <h1>Happy New Year, Meghna!</h1>
-<div class="tin"><div id="sparks" aria-hidden="true"></div><a href="#wrapped">Wrapped</a><a href="#photos">Photos</a><a href="#list">Bucket<br>list</a>
+<div class="tin"><div id="sparks" aria-hidden="true"></div><a href="#wrapped">Wrapped</a><a href="#photos">Photos</a><a href="#list">Bucket<br>list</a><a href="#letter">For You<br>💌</a>
 <button id="lid" type="button">2026 was fosho shawd<span>Tap to open</span></button></div>
 <p id="hint">There are cookies in here, I promise.</p>
 </section>
@@ -118,12 +118,46 @@ body.home{height:100svh;overflow:hidden}
 .home .tin{width:min(86vw,420px,56svh)}
 </style>
 <section class="list" id="list"><div class="in"><h2>2027 bucket list</h2><ul id="ul"></ul><p id="count" aria-live="polite">Tap one when we’ve done it.</p></div></section>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap');
+body.home,.home .hero{height:auto;min-height:100svh;overflow-x:clip;overflow-y:visible}
+.hero .tin a{width:37%;text-align:center;font-size:clamp(13px,3.85vw,18px)}
+.hero .tin a:nth-of-type(1),.hero .tin a:nth-of-type(3){left:12%;right:auto}
+.hero .tin a:nth-of-type(2),.hero .tin a:nth-of-type(4){left:51%}
+.hero .tin a:nth-of-type(-n+2){top:12%}
+.hero .tin a:nth-of-type(n+3){top:51%}
+.open .tin a:nth-of-type(4){animation-delay:.8s}
+#letter{padding:32px 4vw 52px;background:radial-gradient(ellipse at top,#77263b,#340a16)}
+#letter article{max-width:650px;margin:auto;background:#fff1dd;color:#501528;padding:clamp(24px,6vw,58px);border-radius:8px;outline:1px solid #c98c80;outline-offset:-10px;box-shadow:0 15px 48px #23000b88;font:600 clamp(23px,4.8vw,28px)/1.32 Caveat,'Segoe Print',Georgia,serif;animation:unfold .8s ease-out}
+#letter h2{font:700 1.45em/1.2 Caveat,Georgia,serif}
+#letter p{margin-top:.78em}
+#letter .ending{animation:rise 1s 1.2s backwards}
+#letter strong{display:block;text-align:center;font-size:1.23em;color:#9b2644;margin-top:1em}
+.sky{text-align:center;color:#a55a27}.sky span{display:inline-block;animation:glimmer 2s infinite alternate}.sky span:last-child{animation-delay:-1.6s}
+.sky b{display:inline-block;margin:0 14px;animation:sway 4s infinite alternate}
+@keyframes sway{to{transform:rotate(18deg) translateY(-4px)}}
+@keyframes glimmer{to{opacity:.25;transform:scale(.75)}}
+@keyframes unfold{from{opacity:0;transform:scale(.96) translateY(50px)}}
+</style>
+<section id="letter" hidden><article>
+<h2>dear meghna,</h2>
+<p>of all the things that happened in 2026, my favorite was you. and i wouldn't change a single thing about that.</p>
+<p>thank you for always being by my side, supporting me, and making even the most ordinary days feel special. i hope you know that i'll always be here for u, no matter what.</p>
+<p>i'm so glad i get to step into this new year with you. i can't wait for all the memories we're gonna make, all the places we're gonna go, and all the little moments in between.</p>
+<p>2027 ain't got nothing on us.</p>
+<div class="ending"><p>if there's one thing i regret about this year, it's that i didn't find you a little sooner, so i could've loved you a little longer.</p>
+<p>happy new year, my love.</p>
+<strong>i love you so much, to the moon and back.</strong>
+<div class="sky" aria-hidden="true"><span>✧ ✦</span><b>🌙</b><span>✦ ✧</span></div>
+<p>forever yours,<br>yeszhan ❤️</p></div>
+</article></section>
 <footer><a href="#tin">Back to the cookies</a></footer>
 <script>{
 const $=i=>document.getElementById(i);
 $('sparks').innerHTML=Array.from({length:28},(_,i)=>`<i style="--a:${i*360/28}deg;--d:-${170+i%3*45}px;--w:${i%2*.12}s;background:${['#ffe8d0','#f0a5a0','#e3a055','#c22f45'][i%4]}"></i>`).join('');
 $('lid').onclick=()=>{const h=document.querySelector('.hero');h.classList.add('burst');setTimeout(()=>h.classList.remove('burst'),1400);document.querySelector('.hero').classList.add('open');$('hint').textContent='Pick a cookie.';document.querySelector('.tin a').focus({preventScroll:true})};
-const views=['tin','wrapped','photos','list'];
+const views=['tin','wrapped','photos','list','letter'];
 const show=()=>{const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'tin';
 views.forEach(k=>$(k).hidden=k!==v);document.querySelector('footer').hidden=v==='tin';document.body.classList.toggle('home',v==='tin');scrollTo(0,0)};
 if(location.hash)history.replaceState(null,'',location.pathname);
