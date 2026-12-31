@@ -6,7 +6,6 @@
 <style>
 :root{--teal:#4b0f1c;--deep:#2b0710;--coral:#f0a5a0;--pink:#ffe8d0;--ink:#2b0710}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
 body{margin:0;color-scheme:dark;background:var(--teal);color:var(--pink);font:600 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Chango,"Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(34px,9vw,52px)}h2{font-size:clamp(32px,8vw,48px)}
@@ -87,13 +86,25 @@ figcaption{padding:14px 6px 0;font-size:19px;line-height:1.35}
 .list input:checked{background:radial-gradient(circle at 34% 34%,#4a1d0c 0 11%,#0000 12%),radial-gradient(circle at 68% 44%,#4a1d0c 0 11%,#0000 12%),radial-gradient(circle at 44% 72%,#4a1d0c 0 11%,#0000 12%),#e3a055}
 .list input:focus-visible{outline-color:var(--ink)}
 .list input:checked+span{text-decoration:line-through;text-decoration-thickness:3px}
-footer{background:var(--deep);text-align:center;padding:44px 18px 56px}footer a{color:var(--pink);display:inline-block;padding:12px}
+footer{position:sticky;bottom:0;background:var(--deep);text-align:center;padding:12px 18px max(12px,env(safe-area-inset-bottom))}
+footer a{display:inline-block;background:var(--pink);color:var(--ink);text-decoration:none;font-weight:800;border-radius:99px;padding:12px 24px}
+[hidden]{display:none!important}
+body{min-height:100svh;display:flex;flex-direction:column}
+body>section{flex:1 0 auto;width:100%}
+body.home{height:100svh;overflow:hidden}
+.home .hero{height:100svh;min-height:0}
+.home .tin{width:min(86vw,420px,56svh)}
 </style>
 <section class="list" id="list"><div class="in"><h2>2027 bucket list</h2><ul id="ul"></ul><p id="count" aria-live="polite">Tap one when we’ve done it.</p></div></section>
-<footer><h2>See you in 2027</h2><a href="#tin">Back to the cookies</a></footer>
+<footer><a href="#tin">Back to the cookies</a></footer>
 <script>{
 const $=i=>document.getElementById(i);
 $('lid').onclick=()=>{document.querySelector('.hero').classList.add('open');$('hint').textContent='Pick a cookie.';document.querySelector('.tin a').focus({preventScroll:true})};
+const views=['tin','wrapped','photos','list'];
+const show=()=>{const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'tin';
+views.forEach(k=>$(k).hidden=k!==v);document.querySelector('footer').hidden=v==='tin';document.body.classList.toggle('home',v==='tin');scrollTo(0,0)};
+if(location.hash)history.replaceState(null,'',location.pathname);
+addEventListener('hashchange',show);show();
 const items=[['cookies','Bake cookies from scratch'],['calvin','Go see Calvin Harris'],['day','Spend a whole day together'],['drive','Go for a late night drive'],['adventures','More adventures']];
 let done={};try{done=JSON.parse(localStorage.getItem('bucket27'))||{}}catch{}
 $('ul').innerHTML=items.map(([k,t])=>`<li><label><input type="checkbox" id="b-${k}" ${done[k]?'checked':''}><span>${t}</span></label></li>`).join('');
